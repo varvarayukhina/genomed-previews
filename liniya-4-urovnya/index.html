@@ -348,17 +348,12 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .tcard .lvpic{aspect-ratio:4/3}
 
 /* ── v5 ── */
-.hero{background:#F4F8FE;min-height:0}
-.hero::before{display:none}
-.hero .wrap{gap:0;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(28px,4vw,56px)}  /* без gap от старой сетки: шапка короче, фигуры видны на первом экране */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-top:clamp(28px,4vw,44px);background:#0A2540;border-radius:var(--r-lg);overflow:hidden}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin:0 0 clamp(24px,3vw,36px);background:#0A2540;border-radius:var(--r-lg);overflow:hidden}
 .figs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 12px 24px;text-decoration:none;color:#fff;transition:background .25s}
 .figs a+a{box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
 .figs a::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--c) 30%,transparent),transparent 75%);pointer-events:none}
-.figs a:hover{background:#102A4C}
 .figs a:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
 .figs img{position:relative;height:clamp(150px,16vw,220px);width:auto;transition:transform .35s ease-out}
-.figs a:hover img{transform:translateY(-4px)}
 .figs .tx{position:relative;display:flex;flex-direction:column;gap:2px;text-align:center}
 .figs .ly{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--c)}
 .figs b{font-size:18px;font-weight:800;line-height:1.2;color:#fff}
@@ -500,7 +495,6 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
     <h1 id="h1">Разберитесь в своём здоровье, <em>пока ничего не болит</em></h1>
     <p class="plain">Четыре исследования Геномед — от наследственности до обмена веществ. Подскажем, с какого начать.</p>
     <div class="act"><a class="btn btn--primary" href="#situacii"><span>Подобрать исследование</span></a></div>
-    <nav class="figs" aria-label="Четыре исследования: один человек, четыре слоя"><a href="#t-g" style="--c:var(--g)"><img src="img/fig-g.webp" alt=""><span class="tx"><span class="ly">ДНК</span><b>Геноскоп</b></span></a><a href="#t-a" style="--c:var(--a)"><img src="img/fig-a.webp" alt=""><span class="tx"><span class="ly">Белки крови</span><b>Априом Кардио</b></span></a><a href="#t-m" style="--c:var(--m)"><img src="img/fig-m.webp" alt=""><span class="tx"><span class="ly">Микробиом</span><b>Микробиом кишечника</b></span></a><a href="#t-x" style="--c:var(--x)"><img src="img/fig-x.webp" alt=""><span class="tx"><span class="ly">Метаболиты</span><b>Метаболом</b></span></a></nav>
   </div>
 </section>
 
@@ -516,6 +510,7 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   <div class="wrap">
     <div class="sec-h"><p class="section-eyebrow">Исследования Геномед</p><h2 id="h-tests">Четыре исследования — <em>цены и сроки</em></h2>
       <p>Каждое отвечает на свой вопрос, сдать можно любое отдельно. Результаты обсуждают с врачом: обычные анализы и диспансеризацию они не заменяют.</p></div>
+    <nav class="figs" aria-label="Четыре исследования: один человек, четыре слоя"><a href="#t-g" style="--c:var(--g)"><img src="img/fig-g.webp" alt=""><span class="tx"><span class="ly">ДНК</span><b>Геноскоп</b></span></a><a href="#t-a" style="--c:var(--a)"><img src="img/fig-a.webp" alt=""><span class="tx"><span class="ly">Белки крови</span><b>Априом Кардио</b></span></a><a href="#t-m" style="--c:var(--m)"><img src="img/fig-m.webp" alt=""><span class="tx"><span class="ly">Микробиом</span><b>Микробиом кишечника</b></span></a><a href="#t-x" style="--c:var(--x)"><img src="img/fig-x.webp" alt=""><span class="tx"><span class="ly">Метаболиты</span><b>Метаболом</b></span></a></nav>
     <div class="tests">
       <article class="tcard" id="t-g" style="--ci:var(--g-ink)"><img class="lvpic" src="img/lvl-dna.webp" alt="" loading="lazy"><div class="b"><p class="lv">01 · ДНК</p><h3>Геноскоп</h3><p>Поможет понять, к чему вы склонны от рождения, как гены влияют на действие лекарств и на что обратить внимание. Кровь сдаётся один раз, отчёт дополняется без повторной сдачи.</p><p class="meta"><span class="price"><b class="mono">35 000 ₽</b></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
       <article class="tcard" id="t-a" style="--ci:var(--a-ink)"><img class="lvpic" src="img/lvl-protein.webp" alt="" loading="lazy"><div class="b"><p class="lv">02 · БЕЛКИ</p><h3>Априом Кардио</h3><p>Ещё один взгляд на сердце и сосуды: 92 белка крови для разговора с врачом. Не заменяет обычные анализы и диспансеризацию, а добавляет к ним данные.</p><p class="meta"><span class="price"><span class="tbd">[нужен факт: цена]</span></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
