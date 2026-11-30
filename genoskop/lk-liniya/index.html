@@ -1753,6 +1753,7 @@ render = function () {
   }
   _render();
   $('.lin-nav a[href="#/genoskop"]').setAttribute("aria-current", "page");
+  if (v === "share") $("#main .page-ph")?.remove();  // фото «трое с телефоном» — убрать (Варвара 30.11.2026)
   if (v === "genoskop") {  // прежняя главная Геноскопа без приветствия «это вы на генетическом уровне» (Варвара 30.11.2026: убрать совсем)
     const m = $("#main"); m.querySelector(".hero")?.remove();
     m.insertAdjacentHTML("afterbegin", scrHead("g", "Что заложено от рождения: полный геном — предрасположенности, лекарства, питание, спорт. Геном не меняется, поэтому анализ сдают один раз.", `${D.n.arts} ${plural(D.n.arts, ["статья", "статьи", "статей"])} в отчёте`));
