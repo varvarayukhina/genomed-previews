@@ -411,6 +411,20 @@ section{padding:clamp(40px,5vw,72px) 0;position:relative}
 @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
 
 
+/* шапка короче (Варвара 30.11.2026): меньше отступ над заголовком, весь баннер — в первом экране */
+.hero{min-height:min(calc(100svh - 130px),700px)}
+.hero .wrap{padding-top:clamp(24px,3.2vw,48px);padding-bottom:24px}
+.hero h1{margin-top:0}
+/* v8: тёмная шапка с четырьмя фигурами (30.11.2026) */
+.hero{background:#0A2540;min-height:0;display:block;color:#fff}
+.hero::before{background:radial-gradient(60% 70% at 50% 100%,rgba(0,194,255,.20),transparent 70%),radial-gradient(50% 60% at 0% 0%,rgba(0,87,255,.25),transparent 65%)}
+.hero .wrap{gap:0;padding-top:clamp(24px,3vw,44px);padding-bottom:16px}  /* gap от старой сетки шапки давал 64–86px между строками */
+.hero h1{color:#fff;font-size:clamp(32px,3.8vw,54px);margin-top:0}
+.hero h1 em{color:#00C2FF}
+.hero .plain{color:#C9D7EA;font-weight:600}
+.hero .btn--primary{background:#fff;color:#0A2540}
+.hero-four{display:block;height:clamp(180px,calc(100svh - 540px),340px);width:auto;max-width:100%;object-fit:contain;margin:24px auto 0;filter:drop-shadow(0 0 30px rgba(0,194,255,.18))}
+@media (max-width:640px){.hero-four{height:clamp(170px,calc(100svh - 480px),320px)}}
 </style>
 </head>
 <body>
@@ -472,9 +486,10 @@ section{padding:clamp(40px,5vw,72px) 0;position:relative}
 <main id="top">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <h1 id="h1">Разберитесь в своём здоровье, <em>пока ничего не болит</em></h1>
-    <p class="plain">Четыре исследования Геномед — от наследственности до обмена веществ. Подскажем, с какого начать.</p>
+    <h1 id="h1">Четыре взгляда на ваше здоровье — <em>пока ничего не болит</em></h1>
+    <p class="plain">ДНК, белки крови, микробиом и обмен веществ. Геномед во всём разберётся и всё объяснит.</p>
     <div class="act"><a class="btn btn--primary" href="#situacii"><span>Подобрать исследование</span></a></div>
+    <img class="hero-four" src="img/four.webp" alt="Четыре фигуры одного человека: ДНК, белки крови, микробиом, метаболиты" width="827" height="760">
   </div>
 </section>
 

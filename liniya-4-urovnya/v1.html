@@ -408,6 +408,11 @@ section{padding:clamp(40px,5vw,72px) 0;position:relative}
 @media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
 
 
+/* шапка короче (Варвара 30.11.2026): меньше отступ над заголовком, весь баннер — в первом экране */
+.hero{min-height:min(calc(100svh - 130px),700px)}
+.hero .wrap{gap:0;padding-top:clamp(24px,3.2vw,48px);padding-bottom:24px}
+.hero .plain{margin-top:16px}.hero .act{margin-top:24px}
+.hero h1{margin-top:0}
 </style>
 </head>
 <body>
