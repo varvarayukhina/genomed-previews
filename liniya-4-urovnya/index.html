@@ -47,8 +47,8 @@ sup a{text-decoration:none;color:inherit;opacity:.85}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--line);border-radius:100px;font-size:16px;font-weight:700;background:#fff;color:var(--ink)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(0,87,255,.15);flex:none}
 .section-eyebrow{font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}
-section{padding:clamp(56px,8vw,104px) 0;position:relative}
-.sec-h{max-width:780px;margin-bottom:clamp(28px,4vw,44px)}
+section{padding:clamp(40px,5vw,72px) 0;position:relative}
+.sec-h{max-width:780px;margin-bottom:clamp(20px,2.6vw,32px)}
 .sec-h h2{font-size:clamp(32px,4.4vw,54px)}
 .sec-h p{margin-top:16px;font-size:18px;color:var(--ink-2)}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:100px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;position:relative;overflow:hidden;font-family:inherit;transition:transform .15s ease-out}
@@ -348,25 +348,6 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .tcard .lvpic{aspect-ratio:4/3}
 
 /* ── v5 ── */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin:0 0 clamp(24px,3vw,36px);background:#0A2540;border-radius:var(--r-lg);overflow:hidden}
-.figs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 12px 24px;text-decoration:none;color:#fff;transition:background .25s}
-.figs a+a{box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
-.figs a::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--c) 30%,transparent),transparent 75%);pointer-events:none}
-.figs a:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
-.figs img{position:relative;height:clamp(150px,16vw,220px);width:auto;transition:transform .35s ease-out}
-.figs .tx{position:relative;display:flex;flex-direction:column;gap:2px;text-align:center}
-.figs .ly{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--c)}
-.figs b{font-size:18px;font-weight:800;line-height:1.2;color:#fff}
-@media (max-width:640px){
-  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .figs a{flex-direction:row;align-items:center;gap:10px;padding:14px 12px;text-align:left}
-  .figs a:nth-child(3){box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-  .figs a:nth-child(4){box-shadow:inset 1px 0 0 rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.1)}
-  .figs img{height:96px}
-  .figs .tx{text-align:left}
-  .figs b{font-size:16px}
-}
-@media (prefers-reduced-motion:reduce){.figs img{transition:none}}
 .tcard .meta .price{display:block;margin-bottom:4px;font-size:24px;color:var(--ink)}
 .tcard .meta .price b{font-weight:700}
 .tcard .meta .price .tbd{font-size:16px}
@@ -479,14 +460,13 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 <nav class="toc" aria-label="Оглавление страницы"><div class="wrap">
   <a href="#situacii">Подобрать</a>
   <a href="#issledovaniya">Цены</a>
-  <a href="#igra">Игра</a>
   <a href="#dnk" style="--c:var(--g)"><i></i>ДНК</a>
   <a href="#belki" style="--c:var(--a)"><i></i>Белки</a>
   <a href="#mikrobiom" style="--c:var(--m)"><i></i>Микробиом</a>
   <a href="#metabolity" style="--c:var(--x)"><i></i>Метаболиты</a>
   <a href="#svyaz">Как связаны</a>
-  <a href="#kviz">Квиз</a>
   <a href="#vse4">Почему вместе</a>
+  <a href="#igra">Квиз</a>
 </div></nav>
 
 <main id="top">
@@ -502,7 +482,7 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   <div class="wrap">
     <div class="sec-h"><p class="section-eyebrow">С чем приходят</p><h2 id="h-sit">Узнаёте <em>себя?</em></h2>
       <p>Найдите свою ситуацию — рядом исследование, которое поможет в ней разобраться. Результат обсуждают с врачом: исследования не ставят диагноз и не заменяют обычные анализы.</p></div>
-    <ul class="sit"><li style="--c:var(--g);--ci:var(--g-ink)"><b>У родственников были серьёзные болезни, и хочется понять, что касается вас</b><p>Ваша собственная предрасположенность — и что обсудить с врачом.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Врач назначает лекарство, а вы не знаете, подойдёт ли обычная доза</b><p>Раздел о 55 препаратах по руководствам CPIC — покажите его врачу.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>У родственников были ранние инфаркты или инсульты</b><p>Ещё один взгляд на сердце и сосуды — вместе с обследованием у врача.</p><a href="#t-a">Априом Кардио →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>Обычные анализы в норме, но хочется знать больше</b><p>92 белка крови, связанных с сердцем, сосудами и обменом веществ.</p><a href="#t-a">Априом Кардио →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Меняете рацион и хотите видеть, работает ли это</b><p>Повторный анализ через 3–6 месяцев после начала изменений покажет, как сдвинулся состав.</p><a href="#t-m">Микробиом кишечника · 17 500 ₽ →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Обсуждаете с врачом пробиотики и пребиотики</b><p>Основа для подбора, а не выбор наугад.</p><a href="#t-m">Микробиом кишечника · 17 500 ₽ →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Не хочется сдавать всё подряд «на всякий случай»</b><p>На какие темы обратить внимание и какие анализы обсудить с врачом.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--x);--ci:var(--x-ink)"><b>Меняете питание, сон или нагрузки и хотите увидеть, как отвечает организм</b><p>Метаболиты меняются быстрее всего — анализ покажет обмен веществ на момент сдачи.</p><a href="#t-x">Метаболом · скоро →</a></li></ul>
+    <ul class="sit"><li style="--c:var(--g);--ci:var(--g-ink)"><b>У родственников были серьёзные болезни, и хочется понять, что касается вас</b><p>Ваша собственная предрасположенность — и что обсудить с врачом.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Врач назначает лекарство, а вы не знаете, подойдёт ли обычная доза</b><p>Раздел о 55 препаратах по руководствам CPIC — покажите его врачу.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>У родственников были ранние инфаркты или инсульты</b><p>Ещё один взгляд на сердце и сосуды — вместе с обследованием у врача.</p><a href="#t-a">Априом Кардио · 9 800 ₽ →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>Обычные анализы в норме, но хочется знать больше</b><p>92 белка крови, связанных с сердцем, сосудами и обменом веществ.</p><a href="#t-a">Априом Кардио · 9 800 ₽ →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Меняете рацион и хотите видеть, работает ли это</b><p>Повторный анализ через 3–6 месяцев после начала изменений покажет, как сдвинулся состав.</p><a href="#t-m">Микробиом кишечника · 17 500 ₽ →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Обсуждаете с врачом пробиотики и пребиотики</b><p>Основа для подбора, а не выбор наугад.</p><a href="#t-m">Микробиом кишечника · 17 500 ₽ →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Не хочется сдавать всё подряд «на всякий случай»</b><p>На какие темы обратить внимание и какие анализы обсудить с врачом.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--x);--ci:var(--x-ink)"><b>Меняете питание, сон или нагрузки и хотите увидеть, как отвечает организм</b><p>Метаболиты меняются быстрее всего — анализ покажет обмен веществ на момент сдачи.</p><a href="#t-x">Метаболом · скоро →</a></li></ul>
   </div>
 </section>
 
@@ -510,30 +490,12 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   <div class="wrap">
     <div class="sec-h"><p class="section-eyebrow">Исследования Геномед</p><h2 id="h-tests">Четыре исследования — <em>цены и сроки</em></h2>
       <p>Каждое отвечает на свой вопрос, сдать можно любое отдельно. Результаты обсуждают с врачом: обычные анализы и диспансеризацию они не заменяют.</p></div>
-    <nav class="figs" aria-label="Четыре исследования: один человек, четыре слоя"><a href="#t-g" style="--c:var(--g)"><img src="img/fig-g.webp" alt=""><span class="tx"><span class="ly">ДНК</span><b>Геноскоп</b></span></a><a href="#t-a" style="--c:var(--a)"><img src="img/fig-a.webp" alt=""><span class="tx"><span class="ly">Белки крови</span><b>Априом Кардио</b></span></a><a href="#t-m" style="--c:var(--m)"><img src="img/fig-m.webp" alt=""><span class="tx"><span class="ly">Микробиом</span><b>Микробиом кишечника</b></span></a><a href="#t-x" style="--c:var(--x)"><img src="img/fig-x.webp" alt=""><span class="tx"><span class="ly">Метаболиты</span><b>Метаболом</b></span></a></nav>
     <div class="tests">
       <article class="tcard" id="t-g" style="--ci:var(--g-ink)"><img class="lvpic" src="img/lvl-dna.webp" alt="" loading="lazy"><div class="b"><p class="lv">01 · ДНК</p><h3>Геноскоп</h3><p>Поможет понять, к чему вы склонны от рождения, как гены влияют на действие лекарств и на что обратить внимание. Кровь сдаётся один раз, отчёт дополняется без повторной сдачи.</p><p class="meta"><span class="price"><b class="mono">35 000 ₽</b></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
-      <article class="tcard" id="t-a" style="--ci:var(--a-ink)"><img class="lvpic" src="img/lvl-protein.webp" alt="" loading="lazy"><div class="b"><p class="lv">02 · БЕЛКИ</p><h3>Априом Кардио</h3><p>Ещё один взгляд на сердце и сосуды: 92 белка крови для разговора с врачом. Не заменяет обычные анализы и диспансеризацию, а добавляет к ним данные.</p><p class="meta"><span class="price"><span class="tbd">[нужен факт: цена]</span></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
+      <article class="tcard" id="t-a" style="--ci:var(--a-ink)"><img class="lvpic" src="img/lvl-protein.webp" alt="" loading="lazy"><div class="b"><p class="lv">02 · БЕЛКИ</p><h3>Априом Кардио</h3><p>Ещё один взгляд на сердце и сосуды: 92 белка крови для разговора с врачом. Не заменяет обычные анализы и диспансеризацию, а добавляет к ним данные.</p><p class="meta"><span class="price"><b class="mono">9 800 ₽</b></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
       <article class="tcard" id="t-m" style="--ci:var(--m-ink)"><img class="lvpic" src="img/lvl-microbiome.webp" alt="" loading="lazy"><div class="b"><p class="lv">03 · МИКРОБИОМ</p><h3>Микробиом кишечника</h3><p>Покажет, кто живёт в кишечнике и что делает. Основа для разговора с врачом о питании, пробиотиках и пребиотиках — вместо выбора наугад.</p><p class="meta"><span class="price"><b class="mono">17 500 ₽</b></span>Сбор дома · 18 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
       <article class="tcard" id="t-x" style="--ci:var(--x-ink)"><img class="lvpic" src="img/lvl-metabolites.webp" alt="" loading="lazy"><div class="b"><p class="lv">04 · МЕТАБОЛИТЫ</p><h3>Метаболом</h3><p>Как обмен веществ отвечает на питание, сон и нагрузки. Исследование готовится к запуску — напишите нам, сообщим.</p><p class="meta"><span class="price"><span class="tbd">[нужен факт: цена]</span></span>Скоро</p><button type="button" class="btn btn--soft cart" data-soon><span>Сообщить о запуске</span></button></div></article>
     </div>
-  </div>
-</section>
-
-<section id="igra" aria-labelledby="h-game">
-  <div class="wrap">
-    <div class="sec-h"><p class="section-eyebrow">Разминка</p>
-      <h2 id="h-game">Насколько хорошо вы знаете, <em>как устроен ваш организм?</em></h2>
-      <p>Поставьте к каждому слову его определение: перетащите карточку на нужную строку или нажмите на две карточки, чтобы поменять их местами.</p></div>
-    <div class="mgrid" id="mgrid">
-      <p class="mh">Слово</p><p class="mh" id="mhDef">Что это</p>
-      <div class="term" data-row="0" style="--ci:var(--g-ink);--lt:#E3F7FF"><b>ДНК</b><small>геном</small></div><div class="cell" data-row="0"></div>
-      <div class="term" data-row="1" style="--ci:var(--a-ink);--lt:#FFECE9"><b>Белки</b><small>протеом</small></div><div class="cell" data-row="1"></div>
-      <div class="term" data-row="2" style="--ci:var(--m-ink);--lt:#E2FBF2"><b>Микробиом</b><small>кишечника</small></div><div class="cell" data-row="2"></div>
-      <div class="term" data-row="3" style="--ci:var(--x-ink);--lt:#F0EBFF"><b>Метаболиты</b><small>метаболом</small></div><div class="cell" data-row="3"></div>
-    </div>
-    <div class="game-act"><button type="button" class="btn btn--primary" id="mcheck"><span>Проверить</span></button><button type="button" class="btn btn--soft" id="mreset">Перемешать</button></div>
-    <div class="game-out" id="mout" aria-live="polite" hidden></div>
   </div>
 </section>
 
@@ -639,23 +601,6 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   </div>
 </section>
 
-<section id="kviz" aria-labelledby="h-kviz">
-  <div class="wrap">
-    <div class="sec-h"><p class="section-eyebrow">Квиз</p><h2 id="h-kviz">Давайте проверим, <em>насколько вы поняли</em></h2>
-      <p>Шесть вопросов. Если что-то осталось непонятным — <a href="https://t.me/genomed_b2c_bot" target="_blank" rel="noopener">напишите нам</a>, поможем разобраться.</p></div>
-    <div class="quiz">
-      <div class="qcard" id="qcard">
-        <p class="qprog"><span id="qn">1 / 6</span><i id="qbar"></i><span class="qsc">верно: <b id="qscore">0</b></span></p>
-        <h3 id="qq"></h3>
-        <div class="qopts" id="qopts"></div>
-        <p class="qexp" id="qexp" aria-live="polite"></p>
-        <button type="button" class="btn btn--primary qnext" id="qnext" hidden><span>Дальше</span></button>
-      </div>
-      <p id="qsub" hidden></p>
-    </div>
-  </div>
-</section>
-
 <section id="vse4" aria-labelledby="h-vse4" class="all4">
   <div class="wrap">
     <div class="all4-in">
@@ -685,6 +630,23 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
       <details><summary><span class="n mono">04</span>Когда появится Метаболом?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <p>Исследование готовится к запуску: <span class="tbd">[нужен факт: срок]</span>. Напишите нам в мессенджер — сообщим, когда его можно будет заказать.</p></details>
     </div>
+  </div>
+</section>
+
+<section id="igra" aria-labelledby="h-game">
+  <div class="wrap">
+    <div class="sec-h"><p class="section-eyebrow">Квиз</p>
+      <h2 id="h-game">Давайте <em>проверим вас</em></h2>
+      <p>Соедините исследование с его описанием: перетащите карточку на нужную строку или нажмите на две карточки, чтобы поменять их местами.</p></div>
+    <div class="mgrid" id="mgrid">
+      <p class="mh">Исследование</p><p class="mh" id="mhDef">Что это</p>
+      <div class="term" data-row="0" style="--ci:var(--g-ink);--lt:#E3F7FF"><b>Геноскоп</b><small>ДНК</small></div><div class="cell" data-row="0"></div>
+      <div class="term" data-row="1" style="--ci:var(--a-ink);--lt:#FFECE9"><b>Априом Кардио</b><small>белки крови</small></div><div class="cell" data-row="1"></div>
+      <div class="term" data-row="2" style="--ci:var(--m-ink);--lt:#E2FBF2"><b>Микробиом кишечника</b><small>микробиом</small></div><div class="cell" data-row="2"></div>
+      <div class="term" data-row="3" style="--ci:var(--x-ink);--lt:#F0EBFF"><b>Метаболом</b><small>метаболиты</small></div><div class="cell" data-row="3"></div>
+    </div>
+    <div class="game-act"><button type="button" class="btn btn--primary" id="mcheck"><span>Проверить</span></button><button type="button" class="btn btn--soft" id="mreset">Перемешать</button></div>
+    <div class="game-out" id="mout" aria-live="polite" hidden></div>
   </div>
 </section>
 
@@ -719,10 +681,9 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
            (на MEMA — «Об исследовании» + «Пациентам», на «Партнёрам» — «Партнёрам» + «Компания») -->
       <nav aria-label="Эта страница">
         <h3>Линейка</h3>
-        <a href="#igra">Игра</a>
         <a href="#dnk">ДНК</a>
         <a href="#svyaz">Как связаны уровни</a>
-        <a href="#kviz">Квиз</a>
+        <a href="#igra">Квиз</a>
         <a href="#issledovaniya">Исследования</a>
       </nav>
       <nav aria-label="Компания">
@@ -752,10 +713,10 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 <script>
 // ── игра «термин ↔ определение»: определения стоят строками напротив слов, меняются местами ──
 (() => {
-  const DEFS = { g: "Полный набор инструкций, полученный от родителей. Почти не меняется в течение жизни.",
-    a: "Крупные молекулы, которые организм собирает по инструкциям из генов. Переносят вещества, защищают, передают сигналы.",
-    m: "Сообщество микробов, которые живут в кишечнике, вместе с их генами.",
-    x: "Мелкие вещества обмена: сахара, аминокислоты, жиры. Меняются после каждой еды." };
+  const DEFS = { g: "Покажет, к чему вы склонны от рождения и как гены влияют на действие лекарств. Кровь сдаётся один раз, а отчёт дополняется без повторной сдачи.",
+    a: "Ещё один взгляд на сердце и сосуды: 92 белка крови для разговора с врачом. Не заменяет обычные анализы и диспансеризацию, а добавляет к ним данные.",
+    m: "Покажет, кто живёт в кишечнике и что делает. Основа для разговора с врачом о питании, пробиотиках и пребиотиках — вместо выбора наугад.",
+    x: "Покажет, как обмен веществ отвечает на питание, сон и нагрузки. Исследование готовится к запуску." };
   const KEY = ["g", "a", "m", "x"], grid = document.getElementById("mgrid"), out = document.getElementById("mout");
   const cells = [...grid.querySelectorAll(".cell")];
   let order = ["m", "x", "g", "a"], sel = null, done = false;
@@ -792,46 +753,11 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
     out.hidden = false;
     if (ok === 4) {
       done = true; grid.classList.add("solved"); document.getElementById("mhDef").textContent = "";
-      out.innerHTML = "<b>Всё верно!</b> Здорово, что вы решили узнать о своём здоровье. Давайте ниже разберём, что означает каждый из уровней. <a href=\"#dnk\">К ДНК →</a>";
-    } else out.innerHTML = `<b>Почти: верно ${ok} из 4.</b> Попробуйте ещё раз.`;
+      out.innerHTML = "<b>Всё верно!</b> Вы знаете, что показывает каждое исследование. Подобрать своё можно <a href=\"#situacii\">в начале страницы</a>.";
+    } else out.innerHTML = `<b>Верно ${ok} из 4.</b> Понимаем, что трудно разобраться. <a href="#cta">Пишите нам</a> — и мы поможем.`;
   });
   document.getElementById("mreset").addEventListener("click", () => { done = false; grid.classList.remove("solved"); document.getElementById("mhDef").textContent = "Что это"; order = ["m", "x", "g", "a"].sort(() => Math.random() - .5); sel = null; draw(); out.hidden = true; });
   draw();
-})();
-
-// ── квиз ──
-(() => {
-  const Q = [
-    ["Сколько бактерий живёт в теле человека по сравнению с его собственными клетками?", ["В 10 раз больше", "Примерно столько же", "В 1 000 раз меньше"], 1, "Около 38 трлн бактерий и 30 трлн клеток человека. Цифра «в 10 раз больше» устарела.", 11],
-    ["Правда или миф: большая часть ДНК — гены, по которым собираются белки?", ["Правда", "Миф"], 1, "Белки кодирует лишь около 1 % ДНК — 1,22 % генома.", 3],
-    ["Если вытянуть ДНК одной клетки в нить, какой она будет длины?", ["2 миллиметра", "Около 2 метров", "2 километра"], 1, "Около 1,8 метра — «нить длиной шесть футов», как пишет NHGRI.", 4],
-    ["Через сколько меняется состав кишечных бактерий, если резко сменить рацион?", ["Через год", "Через месяц", "Примерно через сутки"], 2, "На полностью животной диете сдвиг заметен через сутки, а через 2 дня обычного питания состав возвращается.", 13],
-    ["Во сколько раз может вырасти белок воспаления CRP при остром воспалении?", ["В 2 раза", "В 100 раз", "В 10 000 раз"], 2, "Примерно с 50 мкг/л до более чем 500 мг/л.", 8],
-    ["Правда или миф: у здорового человека сахар после еды остаётся повышенным до утра?", ["Правда", "Миф"], 1, "Пик — через 30–60 минут, возврат к исходному уровню — за 2–3 часа.", 16],
-  ];
-  let i = 0, score = 0;
-  const qq = document.getElementById("qq"), opts = document.getElementById("qopts"), exp = document.getElementById("qexp"), next = document.getElementById("qnext");
-  const sc = document.getElementById("qscore"), sub = document.getElementById("qsub"), qn = document.getElementById("qn"), bar = document.getElementById("qbar");
-  function show() {
-    const [q, o] = Q[i]; qq.textContent = q; exp.textContent = ""; next.hidden = true;
-    qn.textContent = `${i + 1} / ${Q.length}`; bar.style.setProperty("--p", `${i / Q.length * 100}%`);
-    opts.innerHTML = o.map((t, j) => `<button type="button" data-j="${j}">${t}</button>`).join("");
-  }
-  opts.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b || b.disabled) return;
-    const [, , right, why, src] = Q[i], j = +b.dataset.j;
-    opts.querySelectorAll("button").forEach((x, k) => { x.disabled = true; if (k === right) x.classList.add("right"); });
-    if (j === right) score++; else b.classList.add("wrong");
-    exp.innerHTML = `<b>${j === right ? "Верно." : "Не совсем."}</b> ${why} ` + (i === Q.length - 1 ? `<br><b>Итог: ${score} из ${Q.length}.</b> Если что-то осталось непонятным — напишите нам, поможем.` : "");
-    sc.textContent = score; sub.textContent = `правильных из ${i + 1}.`;
-    next.hidden = false; next.querySelector("span").textContent = i < Q.length - 1 ? "Дальше" : "Пройти заново";
-    bar.style.setProperty("--p", `${(i + 1) / Q.length * 100}%`);
-  });
-  next.addEventListener("click", () => {
-    if (i < Q.length - 1) { i++; show(); return; }
-    i = 0; score = 0; sc.textContent = "0"; sub.textContent = "правильных ответов. Начните — вопрос слева."; show();
-  });
-  show();
 })();
 
 // ── подсветка главы в оглавлении ──
@@ -856,5 +782,6 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   new IntersectionObserver(([e]) => toc.classList.toggle("show", !e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" }).observe(hero);
 })();
 </script>
+<style>.vtog{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;gap:4px;padding:4px;border-radius:100px;background:#0A2540;box-shadow:0 8px 24px rgba(10,37,64,.25);font-family:"Gilroy","Montserrat",sans-serif}.vtog a{padding:9px 14px;border-radius:100px;color:#fff;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none}.vtog a[aria-current]{background:#fff;color:#0A2540}.vtog a:focus-visible{outline:2px solid #00C2FF;outline-offset:2px}</style><nav class="vtog" aria-label="Версия страницы"><a href="./" aria-current="page">Новая</a><a href="vchera.html">Вчерашняя</a></nav>
 </body>
 </html>
