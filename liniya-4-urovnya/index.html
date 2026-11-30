@@ -93,8 +93,6 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .sb:first-child{border-left:0}
 .sb b{font-family:"Montserrat",sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em;line-height:1;color:var(--ci)}
 .sb span{font-size:16px;font-weight:600;line-height:1.35;color:var(--ink-2)}
-.ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#fff;font-family:var(--mono);font-size:16px;font-weight:700;letter-spacing:.12em;color:var(--blue);white-space:nowrap;padding:10px 0}
-.ticker div{display:inline-block;padding-left:100%;animation:tick 60s linear infinite}
 @keyframes tick{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:24px}}
 
@@ -349,6 +347,35 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
 .lvpic{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#F1F4FB}
 .tcard .lvpic{aspect-ratio:4/3}
 
+/* ── v5 ── */
+.hero{background:#F4F8FE;min-height:0}
+.hero::before{display:none}
+.hero .wrap{gap:0;padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(28px,4vw,56px)}  /* без gap от старой сетки: шапка короче, фигуры видны на первом экране */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-top:clamp(28px,4vw,44px);background:#0A2540;border-radius:var(--r-lg);overflow:hidden}
+.figs a{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:28px 12px 24px;text-decoration:none;color:#fff;transition:background .25s}
+.figs a+a{box-shadow:inset 1px 0 0 rgba(255,255,255,.1)}
+.figs a::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 40%,color-mix(in srgb,var(--c) 30%,transparent),transparent 75%);pointer-events:none}
+.figs a:hover{background:#102A4C}
+.figs a:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+.figs img{position:relative;height:clamp(150px,16vw,220px);width:auto;transition:transform .35s ease-out}
+.figs a:hover img{transform:translateY(-4px)}
+.figs .tx{position:relative;display:flex;flex-direction:column;gap:2px;text-align:center}
+.figs .ly{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--c)}
+.figs b{font-size:18px;font-weight:800;line-height:1.2;color:#fff}
+@media (max-width:640px){
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs a{flex-direction:row;align-items:center;gap:10px;padding:14px 12px;text-align:left}
+  .figs a:nth-child(3){box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+  .figs a:nth-child(4){box-shadow:inset 1px 0 0 rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.1)}
+  .figs img{height:96px}
+  .figs .tx{text-align:left}
+  .figs b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.figs img{transition:none}}
+.tcard .meta .price{display:block;margin-bottom:4px;font-size:24px;color:var(--ink)}
+.tcard .meta .price b{font-weight:700}
+.tcard .meta .price .tbd{font-size:16px}
+
 /* ── шапка: копия шапки основного сайта genomed.ru ── */
 .site-header{background:#fff;border-bottom:1px solid #E6E9EE;padding-top:env(safe-area-inset-top,0px);position:relative;z-index:var(--z-drop)}
 .site-header__row{max-width:1320px;margin-inline:auto;padding:14px 24px;display:flex;align-items:center;gap:2rem}
@@ -455,6 +482,8 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   </div>
 </header>
 <nav class="toc" aria-label="Оглавление страницы"><div class="wrap">
+  <a href="#situacii">Подобрать</a>
+  <a href="#issledovaniya">Цены</a>
   <a href="#igra">Игра</a>
   <a href="#dnk" style="--c:var(--g)"><i></i>ДНК</a>
   <a href="#belki" style="--c:var(--a)"><i></i>Белки</a>
@@ -463,26 +492,36 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
   <a href="#svyaz">Как связаны</a>
   <a href="#kviz">Квиз</a>
   <a href="#vse4">Почему вместе</a>
-  <a href="#issledovaniya">Исследования</a>
 </div></nav>
 
 <main id="top">
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <h1 id="h1">Разберитесь в своём здоровье, <em>пока ничего не болит</em></h1>
-    <p class="plain">Наследственность, сердце и сосуды, кишечник, обмен веществ. Четыре исследования Геномед — и разбор простыми словами: что это значит и что обсудить с врачом.</p>
-    <div class="act"><a class="btn btn--primary" href="#situacii"><span>Подобрать исследование</span></a><a class="btn btn--white" href="#issledovaniya">Все исследования</a></div>
-    <ul class="hero-lv"><li style="--c:var(--g)">ДНК</li><li style="--c:var(--a)">Белки</li><li style="--c:var(--m)">Микробиом</li><li style="--c:var(--x)">Метаболиты</li></ul>
+    <p class="plain">Четыре исследования Геномед — от наследственности до обмена веществ. Подскажем, с какого начать.</p>
+    <div class="act"><a class="btn btn--primary" href="#situacii"><span>Подобрать исследование</span></a></div>
+    <nav class="figs" aria-label="Четыре исследования: один человек, четыре слоя"><a href="#t-g" style="--c:var(--g)"><img src="img/fig-g.webp" alt=""><span class="tx"><span class="ly">ДНК</span><b>Геноскоп</b></span></a><a href="#t-a" style="--c:var(--a)"><img src="img/fig-a.webp" alt=""><span class="tx"><span class="ly">Белки крови</span><b>Априом Кардио</b></span></a><a href="#t-m" style="--c:var(--m)"><img src="img/fig-m.webp" alt=""><span class="tx"><span class="ly">Микробиом</span><b>Микробиом кишечника</b></span></a><a href="#t-x" style="--c:var(--x)"><img src="img/fig-x.webp" alt=""><span class="tx"><span class="ly">Метаболиты</span><b>Метаболом</b></span></a></nav>
   </div>
 </section>
-
-<div class="ticker" aria-hidden="true"><div>GATTACA · ATGCGTACCTAG · ДНК → РНК → БЕЛОК → МЕТАБОЛИТ · CCTAGGATTCGA · 38 ТРЛН БАКТЕРИЙ · TTAGGCATGCAA · 92 БЕЛКА · AGCTTGACCGTA · 200 000+ ВЕЩЕСТВ В БАЗЕ МЕТАБОЛИТОВ · GGATCCTTAGCA · ДНК → РНК → БЕЛОК → МЕТАБОЛИТ</div></div>
 
 <section id="situacii" aria-labelledby="h-sit" style="background:#fff">
   <div class="wrap">
     <div class="sec-h"><p class="section-eyebrow">С чем приходят</p><h2 id="h-sit">Узнаёте <em>себя?</em></h2>
       <p>Найдите свою ситуацию — рядом исследование, которое поможет в ней разобраться. Результат обсуждают с врачом: исследования не ставят диагноз и не заменяют обычные анализы.</p></div>
-    <ul class="sit"><li style="--c:var(--g);--ci:var(--g-ink)"><b>У родственников были серьёзные болезни, и хочется понять, что касается вас</b><p>Ваша собственная предрасположенность — и что обсудить с врачом.</p><a href="#issledovaniya">Геноскоп →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Врач назначает лекарство, а вы не знаете, подойдёт ли обычная доза</b><p>Раздел о 55 препаратах по руководствам CPIC — покажите его врачу.</p><a href="#issledovaniya">Геноскоп →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>У родственников были ранние инфаркты или инсульты</b><p>Ещё один взгляд на сердце и сосуды — вместе с обследованием у врача.</p><a href="#issledovaniya">Априом Кардио →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>Обычные анализы в норме, но хочется знать больше</b><p>92 белка крови, связанных с сердцем, сосудами и обменом веществ.</p><a href="#issledovaniya">Априом Кардио →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Меняете рацион и хотите видеть, работает ли это</b><p>Повторный анализ через 3–6 месяцев после начала изменений покажет, как сдвинулся состав.</p><a href="#issledovaniya">Микробиом кишечника →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Обсуждаете с врачом пробиотики и пребиотики</b><p>Основа для подбора, а не выбор наугад.</p><a href="#issledovaniya">Микробиом кишечника →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Не хочется сдавать всё подряд «на всякий случай»</b><p>На какие темы обратить внимание и какие анализы обсудить с врачом.</p><a href="#issledovaniya">Геноскоп →</a></li><li style="--c:var(--x);--ci:var(--x-ink)"><b>Меняете питание, сон или нагрузки и хотите увидеть, как отвечает организм</b><p>Метаболиты меняются быстрее всего — анализ покажет обмен веществ на момент сдачи.</p><a href="#issledovaniya">Метаболом · скоро →</a></li></ul>
+    <ul class="sit"><li style="--c:var(--g);--ci:var(--g-ink)"><b>У родственников были серьёзные болезни, и хочется понять, что касается вас</b><p>Ваша собственная предрасположенность — и что обсудить с врачом.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Врач назначает лекарство, а вы не знаете, подойдёт ли обычная доза</b><p>Раздел о 55 препаратах по руководствам CPIC — покажите его врачу.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>У родственников были ранние инфаркты или инсульты</b><p>Ещё один взгляд на сердце и сосуды — вместе с обследованием у врача.</p><a href="#t-a">Априом Кардио →</a></li><li style="--c:var(--a);--ci:var(--a-ink)"><b>Обычные анализы в норме, но хочется знать больше</b><p>92 белка крови, связанных с сердцем, сосудами и обменом веществ.</p><a href="#t-a">Априом Кардио →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Меняете рацион и хотите видеть, работает ли это</b><p>Повторный анализ через 3–6 месяцев после начала изменений покажет, как сдвинулся состав.</p><a href="#t-m">Микробиом кишечника · 17 500 ₽ →</a></li><li style="--c:var(--m);--ci:var(--m-ink)"><b>Обсуждаете с врачом пробиотики и пребиотики</b><p>Основа для подбора, а не выбор наугад.</p><a href="#t-m">Микробиом кишечника · 17 500 ₽ →</a></li><li style="--c:var(--g);--ci:var(--g-ink)"><b>Не хочется сдавать всё подряд «на всякий случай»</b><p>На какие темы обратить внимание и какие анализы обсудить с врачом.</p><a href="#t-g">Геноскоп · 35 000 ₽ →</a></li><li style="--c:var(--x);--ci:var(--x-ink)"><b>Меняете питание, сон или нагрузки и хотите увидеть, как отвечает организм</b><p>Метаболиты меняются быстрее всего — анализ покажет обмен веществ на момент сдачи.</p><a href="#t-x">Метаболом · скоро →</a></li></ul>
+  </div>
+</section>
+
+<section id="issledovaniya" aria-labelledby="h-tests" style="background:#fff">
+  <div class="wrap">
+    <div class="sec-h"><p class="section-eyebrow">Исследования Геномед</p><h2 id="h-tests">Четыре исследования — <em>цены и сроки</em></h2>
+      <p>Каждое отвечает на свой вопрос, сдать можно любое отдельно. Результаты обсуждают с врачом: обычные анализы и диспансеризацию они не заменяют.</p></div>
+    <div class="tests">
+      <article class="tcard" id="t-g" style="--ci:var(--g-ink)"><img class="lvpic" src="img/lvl-dna.webp" alt="" loading="lazy"><div class="b"><p class="lv">01 · ДНК</p><h3>Геноскоп</h3><p>Поможет понять, к чему вы склонны от рождения, как гены влияют на действие лекарств и на что обратить внимание. Кровь сдаётся один раз, отчёт дополняется без повторной сдачи.</p><p class="meta"><span class="price"><b class="mono">35 000 ₽</b></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
+      <article class="tcard" id="t-a" style="--ci:var(--a-ink)"><img class="lvpic" src="img/lvl-protein.webp" alt="" loading="lazy"><div class="b"><p class="lv">02 · БЕЛКИ</p><h3>Априом Кардио</h3><p>Ещё один взгляд на сердце и сосуды: 92 белка крови для разговора с врачом. Не заменяет обычные анализы и диспансеризацию, а добавляет к ним данные.</p><p class="meta"><span class="price"><span class="tbd">[нужен факт: цена]</span></span>Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
+      <article class="tcard" id="t-m" style="--ci:var(--m-ink)"><img class="lvpic" src="img/lvl-microbiome.webp" alt="" loading="lazy"><div class="b"><p class="lv">03 · МИКРОБИОМ</p><h3>Микробиом кишечника</h3><p>Покажет, кто живёт в кишечнике и что делает. Основа для разговора с врачом о питании, пробиотиках и пребиотиках — вместо выбора наугад.</p><p class="meta"><span class="price"><b class="mono">17 500 ₽</b></span>Сбор дома · 18 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
+      <article class="tcard" id="t-x" style="--ci:var(--x-ink)"><img class="lvpic" src="img/lvl-metabolites.webp" alt="" loading="lazy"><div class="b"><p class="lv">04 · МЕТАБОЛИТЫ</p><h3>Метаболом</h3><p>Как обмен веществ отвечает на питание, сон и нагрузки. Исследование готовится к запуску — напишите нам, сообщим.</p><p class="meta"><span class="price"><span class="tbd">[нужен факт: цена]</span></span>Скоро</p><button type="button" class="btn btn--soft cart" data-soon><span>Сообщить о запуске</span></button></div></article>
+    </div>
   </div>
 </section>
 
@@ -634,19 +673,6 @@ section{padding:clamp(56px,8vw,104px) 0;position:relative}
           <li><b>Геном — один раз, остальное — в динамике</b><span>к ДНК возвращаются при каждом следующем исследовании</span></li>
         </ul></div>
       <div class="ringwrap"><div class="rings" aria-hidden="true"><i style="--c:var(--x);--s:100%"></i><i style="--c:var(--m);--s:78%"></i><i style="--c:var(--a);--s:56%"></i><i style="--c:var(--g);--s:34%"></i><b>вы</b></div><ul class="ringlab"><li style="--c:var(--g)">ДНК — в центре: с ней вы родились</li><li style="--c:var(--a)">Белки — как организм работает сейчас</li><li style="--c:var(--m)">Микробиом — соседи в кишечнике</li><li style="--c:var(--x)">Метаболиты — меняются после каждой еды</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section id="issledovaniya" aria-labelledby="h-tests" style="background:#fff">
-  <div class="wrap">
-    <div class="sec-h"><p class="section-eyebrow">Исследования Геномед</p><h2 id="h-tests">Какое исследование <em>подойдёт вам</em></h2>
-      <p>Каждое отвечает на свой вопрос, сдать можно любое отдельно. Результаты обсуждают с врачом: обычные анализы и диспансеризацию они не заменяют.</p></div>
-    <div class="tests">
-      <article class="tcard" style="--ci:var(--g-ink)"><img class="lvpic" src="img/lvl-dna.webp" alt="" loading="lazy"><div class="b"><p class="lv">01 · ДНК</p><h3>Геноскоп</h3><p>Поможет понять, к чему вы склонны от рождения, как гены влияют на действие лекарств и на что обратить внимание. Кровь сдаётся один раз, отчёт дополняется без повторной сдачи.</p><p class="meta">Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
-      <article class="tcard" style="--ci:var(--a-ink)"><img class="lvpic" src="img/lvl-protein.webp" alt="" loading="lazy"><div class="b"><p class="lv">02 · БЕЛКИ</p><h3>Априом Кардио</h3><p>Ещё один взгляд на сердце и сосуды: 92 белка крови для разговора с врачом. Не заменяет обычные анализы и диспансеризацию, а добавляет к ним данные.</p><p class="meta">Кровь из вены · 30 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
-      <article class="tcard" style="--ci:var(--m-ink)"><img class="lvpic" src="img/lvl-microbiome.webp" alt="" loading="lazy"><div class="b"><p class="lv">03 · МИКРОБИОМ</p><h3>Микробиом кишечника</h3><p>Покажет, кто живёт в кишечнике и что делает. Основа для разговора с врачом о питании, пробиотиках и пребиотиках — вместо выбора наугад.</p><p class="meta">Сбор дома · 18 рабочих дней</p><button type="button" class="btn btn--primary cart" data-cart><span>В корзину</span></button></div></article>
-      <article class="tcard" style="--ci:var(--x-ink)"><img class="lvpic" src="img/lvl-metabolites.webp" alt="" loading="lazy"><div class="b"><p class="lv">04 · МЕТАБОЛИТЫ</p><h3>Метаболом</h3><p>Как обмен веществ отвечает на питание, сон и нагрузки. Исследование готовится к запуску — напишите нам, сообщим.</p><p class="meta">Скоро</p><button type="button" class="btn btn--soft cart" data-soon><span>Сообщить о запуске</span></button></div></article>
     </div>
   </div>
 </section>
