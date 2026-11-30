@@ -418,8 +418,9 @@ section{padding:clamp(40px,5vw,72px) 0;position:relative}
 /* v8: тёмная шапка (30.11.2026, вторая версия): крупные фигуры во всю ширину поднимаются снизу и уходят за край, заголовок — над ними */
 .hero{position:relative;background:#0A2540;color:#fff;display:block;overflow:hidden;min-height:0;height:clamp(560px,calc(100svh - 123px),780px)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 46% 50% at 50% 40%,rgba(10,37,64,.9) 0%,rgba(10,37,64,.8) 45%,rgba(10,37,64,.3) 80%,rgba(10,37,64,0) 100%),linear-gradient(180deg,rgba(10,37,64,.55),rgba(10,37,64,0) 28%,rgba(10,37,64,0) 80%,rgba(10,37,64,.6))}
-.hero .wrap{position:relative;z-index:2;gap:0;padding-top:clamp(40px,7vh,96px);padding-bottom:0}
+  background:radial-gradient(ellipse 64% 50% at 50% 38%,rgba(10,37,64,.9) 0%,rgba(10,37,64,.8) 45%,rgba(10,37,64,.3) 80%,rgba(10,37,64,0) 100%),linear-gradient(180deg,rgba(10,37,64,.55),rgba(10,37,64,0) 28%,rgba(10,37,64,0) 80%,rgba(10,37,64,.6))}
+.hero .wrap{position:relative;z-index:2;gap:0;padding-top:clamp(40px,7vh,96px);padding-bottom:0;max-width:1280px}
+.hero h1{max-width:none}.hero .plain{max-width:820px}
 .hero h1{color:#fff;font-size:clamp(34px,4.4vw,64px);margin-top:0;text-shadow:0 2px 30px rgba(10,37,64,.9)}
 .hero h1 em{color:#00C2FF}
 .hero .plain{color:#E6EEF8;font-weight:600;text-shadow:0 1px 18px rgba(10,37,64,.95)}
@@ -514,8 +515,8 @@ section{padding:clamp(40px,5vw,72px) 0;position:relative}
 <section class="hero" aria-labelledby="h1">
   <img class="hero-four" src="img/four-big.webp" alt="Четыре фигуры одного человека: ДНК, белки крови, микробиом, метаболиты" width="1749" height="1600">
   <div class="wrap">
-    <h1 id="h1">Четыре взгляда на ваше здоровье — <em>пока ничего не болит</em></h1>
-    <p class="plain">Ваш организм говорит на четырёх языках: генов, белков, микробов и обмена веществ. Мы переведём — простыми словами.</p>
+    <h1 id="h1">Узнайте, что происходит с вашим здоровьем, <em>пока ничего не болит</em></h1>
+    <p class="plain">Ваш организм говорит на четырёх языках: генов, белков, микробов и обмена веществ. Мы переведём их простыми словами.</p>
     <div class="act"><a class="btn btn--primary" href="#situacii"><span>Подобрать исследование</span></a></div>
   </div>
 </section>
