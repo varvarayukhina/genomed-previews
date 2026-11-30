@@ -690,6 +690,11 @@ h1,.o-h1,.o-h2{hyphens:manual}
 .lt::after{background:linear-gradient(180deg,rgba(10,37,64,.55) 0%,rgba(10,37,64,.25) 30%,rgba(10,37,64,.80) 62%,rgba(10,37,64,.95) 100%)}
 .lt .chip.st-ok,.lt .lt-lock{background:rgba(10,37,64,.6);color:#fff}
 .lt-l{margin-top:40px}
+/* образцы заключений (30.11.2026): строка «название · PDF · стрелка» */
+.lin-smp{margin-top:20px}
+.smp-row{grid-template-columns:minmax(0,1fr) auto 20px}
+.smp-row .mono{color:var(--muted);font-size:16px;white-space:nowrap}
+@media (max-width:980px){.smp-row{grid-template-columns:minmax(0,1fr) 20px}.smp-row>.mono{grid-column:1;grid-row:2}}
 
 </style>
 </head>
@@ -1279,6 +1284,22 @@ const T = [
     d: "Малые молекулы крови, в которые организм превращает еду, лекарства и собственные запасы. " + (hasM ? "Макет: состав панели не утверждён." : "Анализ готовится к запуску.") },
 ];
 const owned = t => HAVE.has(t.k);
+// Образцы заключений: PDF в папке obrazcy/ рядом с кабинетом (копирует build.py), данные условные. Решение Варвары 30.11.2026.
+const SMP = [
+  { k: "g", f: "genoskop-zaklyuchenie.pdf", t: "Заключение Геноскоп", d: "Полное заключение: предрасположенности, лекарства, питание", n: 22 },
+  { k: "g", f: "genoskop-kosmetologiya.pdf", t: "Геноскоп · Косметология", d: "Кожа, пигментация и волосы: что учесть в уходе и перед процедурами", n: 5 },
+  { k: "g", f: "genoskop-snizhenie-vesa.pdf", t: "Геноскоп · Снижение веса", d: "Что учесть при лечении агонистами рецептора ГЛП-1", n: 5 },
+  { k: "a", f: "apriom-kardio.pdf", t: "Заключение Априом Кардио", d: "Сводка, профиль сходства, белки крови", n: 4 },
+  { k: "b", f: "mikrobiom-kishechnika.pdf", t: "Заключение Микробиом кишечника", d: "Состав сообщества, разнообразие, вещества, которые производят бактерии", n: 103 },
+  { k: "m", f: "metabolom-maket.pdf", t: "Метаболом · макет заключения", d: "Состав панели не утверждён", n: 2 },
+];
+function smpPanel(k) {
+  const list = SMP.filter(s => !k || s.k === k);
+  const row = s => `<a class="ap-row smp-row" href="obrazcy/${s.f}" target="_blank" rel="noopener"><span class="nm"><b>${esc(s.t)}</b><span>${esc(s.d)}</span></span><span class="mono">PDF · ${s.n} стр.</span>${I("arrow")}</a>`;
+  return `<section class="panel lin-smp" aria-label="Образцы заключений"><div class="lp-h"><h2>${k && list.length === 1 ? "Образец заключения" : "Образцы заключений"}</h2><span class="demo">данные условные</span></div>
+    <p class="sub">${k ? "Так выглядит заключение, которое приходит после анализа." : "Так выглядят заключения по каждому исследованию."} Открывается в PDF.</p>
+    <div class="ap-rows">${list.map(row).join("")}</div></section>`;
+}
 // Микробиом: условный пример, уровни относительно референсной группы (0 ниже, 1 как у большинства, 2 выше). Шкалы реального отчёта — [нужен факт].
 const MBX = [
   { k: "div", t: "Разнообразие сообщества", d: "Сколько разных видов живёт в кишечнике и насколько равномерно они представлены.", l: 1 },
@@ -1326,7 +1347,7 @@ function linStrip() {
   return `<section class="lin" aria-label="Ваши исследования">
     <div class="lin-h"><h2>Ваши исследования</h2><p><b class="mono">${n} из ${T.length}</b> собрано. Каждый следующий анализ дополняет отчёт тем, чего нет в ДНК.</p></div>
     <div class="lin-rail" aria-hidden="true">${T.map(t => `<i class="${owned(t) ? "on" : ""}"></i>`).join("")}</div>
-    <div class="lin-g">${T.map(tile).join("")}</div></section>` + linPlan();
+    <div class="lin-g">${T.map(tile).join("")}</div></section>` + smpPanel() + linPlan();
 }
 // План на год: ДНК сдают один раз, остальные слои меняются — их повторяют и видят динамику.
 function linPlan() {
@@ -1434,7 +1455,7 @@ function viewApriom() {
     <h3><span class="mono">${dis.length}</span> ${plural(dis.length, ["тема", "темы", "тем"])} предрасположенностей: ДНК → белковый профиль</h3>
     <div class="ap-chips">${dis.slice(0, 12).map(i => `<a href="#/a/${i}">${I("lock")}${esc(A[i].n)}</a>`).join("")}${dis.length > 12 ? `<span class="more">и ещё ${dis.length - 12}</span>` : ""}</div></section>
   <section class="panel ap-cta"><div><h2>Одна пробирка крови из вены</h2><p class="sub">Отчёт через 30 рабочих дней. Направление не нужно.</p></div>
-    <div class="ap-btns"><button class="btn btn--primary" data-lin="contact">Узнать больше о себе</button><a class="btn btn--line" href="${esc(AP.meta.src)}" target="_blank" rel="noopener">Пример отчёта</a></div>${contact}</section>`;
+    <div class="ap-btns"><button class="btn btn--primary" data-lin="contact">Узнать больше о себе</button><a class="btn btn--line" href="obrazcy/apriom-kardio.pdf" target="_blank" rel="noopener">Образец заключения</a></div>${contact}</section>` + smpPanel("a");
 
   const dom = AP.domains, mx = 0.4;
   const pos = Math.max(-10, Math.min(10, AP.meta.shift));
@@ -1460,7 +1481,7 @@ function viewApriom() {
     <p class="sub">Геноскоп показывает склонность, заложенную в ДНК. Априом Кардио показывает, что происходит сейчас. Там, где ответы расходятся, есть о чём поговорить с врачом.</p>
     <div class="ap-th"><span>Белок крови</span><span>ДНК · склонность</span><span>Кровь · сейчас</span></div><div class="ap-rows">${geneRows}</div>
     <div class="ap-th"><span>Тема</span><span>ДНК · предрасположенность</span><span>Белки · профиль</span></div><div class="ap-rows">${disRows}</div></section>` : ""}
-  <p class="note ap-foot">Пример по демо-отчёту Априом Кардио «${esc(AP.meta.id)}». Профили болезней — статистические связи по данным UK Biobank, а не диагноз и не вероятность заболеть. <a href="${esc(AP.meta.src)}" target="_blank" rel="noopener">Открыть полный отчёт</a></p>`;
+  <p class="note ap-foot">Пример по демо-отчёту Априом Кардио «${esc(AP.meta.id)}». Профили болезней — статистические связи по данным UK Biobank, а не диагноз и не вероятность заболеть. <a href="${esc(AP.meta.src)}" target="_blank" rel="noopener">Открыть полный отчёт</a></p>` + smpPanel("a");
 }
 const crumbs = t => `<nav class="crumbs" aria-label="Путь"><a href="#/home">Главная</a><span>/</span><span>${t}</span></nav>`;
 function viewMicro() {
@@ -1475,7 +1496,7 @@ function viewMicro() {
     <p class="sub">У этих тем Геноскоп уже оценил генетическую предрасположенность. Анализ микробиома покажет, что происходит в кишечнике сейчас.</p>
     <div class="ap-chips">${ids.map(i => `<a href="#/a/${i}">${I("lock")}${esc(A[i].n)}</a>`).join("")}</div></section>
   <section class="panel ap-cta"><div><h2>Набор для сбора дома</h2><p class="sub">Отчёт на 50+ страниц через 18 рабочих дней. Набор выдают в офисах Геномед и партнёров.</p></div>
-    <div class="ap-btns"><button class="btn btn--primary" data-lin="contact">Узнать больше о себе</button></div>${contact}</section>`;
+    <div class="ap-btns"><button class="btn btn--primary" data-lin="contact">Узнать больше о себе</button></div>${contact}</section>` + smpPanel("b");
 
   return head + `
   <section class="panel"><div class="lp-h"><h2>Главное</h2><span class="demo">пример</span></div><p class="sub">Положение относительно референсной группы. Это карта сообщества, а не диагноз.</p>
@@ -1486,7 +1507,7 @@ function viewMicro() {
     <div class="ap-chips mb-topics">${ids.map(i => `<a href="#/a/${i}">${esc(A[i].n)} ${gLvl(A[i])}</a>`).join("")}</div></section>` : ""}
   <section class="panel lin-dyn"><h2>Динамика</h2><p class="sub">Повторный анализ через 3–6 месяцев после начала коррекции покажет здесь «было → стало» по каждому показателю.</p>
     <div class="dyn" aria-hidden="true"><span class="on">сейчас</span><i></i><span>через 3–6 месяцев</span></div></section>
-  <p class="note ap-foot">Пример: значения условные. Анализ микробиома — не лечение и не диагноз, а подробная карта; отчёт интерпретируют вместе с лечащим врачом.</p>`;
+  <p class="note ap-foot">Пример: значения условные. Анализ микробиома — не лечение и не диагноз, а подробная карта; отчёт интерпретируют вместе с лечащим врачом.</p>` + smpPanel("b");
 }
 function viewMetaOpen() {
   const ids = Object.keys(MET).filter(visible);
@@ -1495,7 +1516,7 @@ function viewMetaOpen() {
     <div class="ap-rows">${Object.values(MTG).map(g => { const [cls, w] = mtSt(g.st); return `<div class="ap-row mt-row"><span class="nm"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></span><span><span class="chip ${cls}">${w}</span></span></div>`; }).join("")}</div></section>
   ${HAVE.has("g") ? `<section class="panel ap-link"><h2>Вместе с вашим Геноскопом</h2><p class="sub">Эти показатели Геноскоп оценивает по ДНК, а Метаболом измеряет в крови.</p>
     <div class="ap-th"><span>Показатель</span><span>ДНК · склонность</span><span>Метаболиты · сейчас</span></div>
-    <div class="ap-rows">${ids.map(i => { const [cls, w] = mtSt(MTG[MET[i]].st); return `<a class="ap-row" href="#/a/${i}"><span class="nm"><b>${esc(A[i].n)}</b><span>${esc(MTG[MET[i]].t)}</span></span><span>${gLvl(A[i])}</span><span><span class="chip ${cls}">${w}</span></span>${I("arrow")}</a>`; }).join("")}</div></section>` : ""}`;
+    <div class="ap-rows">${ids.map(i => { const [cls, w] = mtSt(MTG[MET[i]].st); return `<a class="ap-row" href="#/a/${i}"><span class="nm"><b>${esc(A[i].n)}</b><span>${esc(MTG[MET[i]].t)}</span></span><span>${gLvl(A[i])}</span><span><span class="chip ${cls}">${w}</span></span>${I("arrow")}</a>`; }).join("")}</div></section>` : ""}` + smpPanel("m");
 }
 function viewMeta() {
   if (hasM) return viewMetaOpen();
@@ -1506,7 +1527,7 @@ function viewMeta() {
     <p class="sub">Метаболиты — малые молекулы крови, в которые организм превращает еду, лекарства и собственные запасы энергии. Их уровень быстро меняется вместе с питанием, сном и нагрузкой, поэтому анализ показывает обмен веществ на момент сдачи крови.</p>
     <div class="lin-layers">${T.map(t => `<div class="${owned(t) ? "on" : ""}"><span class="lt-ic">${I(t.ic)}</span><b>${esc(t.layer)}</b><span>${esc(t.q)}</span></div>`).join("")}</div></section>
   <section class="panel ap-cta"><div><h2>Анализ готовится к запуску</h2><p class="sub">${asked ? "Готово: сообщим, когда анализ появится." : "Сообщим в кабинете, когда его можно будет сдать."}</p></div>
-    <div class="ap-btns"><button class="btn ${asked ? "btn--soft" : "btn--primary"}" data-lin="meta" ${asked ? "disabled" : ""}>${asked ? "Вы в списке" : "Сообщить о запуске"}</button></div></section>`;
+    <div class="ap-btns"><button class="btn ${asked ? "btn--soft" : "btn--primary"}" data-lin="meta" ${asked ? "disabled" : ""}>${asked ? "Вы в списке" : "Сообщить о запуске"}</button></div></section>` + smpPanel("m");
 }
 
 // ---------------------------------------------------------------- боковое меню, роутинг
