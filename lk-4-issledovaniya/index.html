@@ -462,6 +462,8 @@ section{margin-top:56px}
 .more .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:700;color:var(--blue)}
 
 .grp{margin:22px 0 12px}
+
+.btn svg{transform:rotate(90deg)}
 </style>
 </head>
 <body>
@@ -525,6 +527,7 @@ const TESTS = [
 ];
 const TC = { g: "var(--c-g)", a: "var(--c-a)", b: "var(--c-b)", m: "var(--c-m)" };
 const BOT = "https://t.me/genomed_b2c_bot";
+const DL = (cls = "btn--glow") => `<a class="btn ${cls}" href="zaklyuchenie-genoskop.pdf" download="Геноскоп — заключение.pdf">${I("arrow")}Скачать заключение</a>`;
 const figImg = (k, h) => `<img src="${D.fig[k]}" alt=""${h ? ` style="height:${h}px"` : ""}>`;
 
 /* ---------- боковое меню ---------- */
@@ -578,7 +581,7 @@ function viewHome() {
         <p>ДНК показывает, что заложено от рождения. Белки, микробиом и метаболиты — что происходит сейчас. Каждое следующее исследование дополняет ответ предыдущего.</p></div>
       <div class="rail" aria-label="Сдано ${own} из 4">${TESTS.map(t => `<i class="${has(t.k) ? "on" : ""}" style="--c:${TC[t.k]}"></i>`).join("")}<span class="mono">сдано ${own} из 4</span></div>
       <div class="figs">${figs}</div></section>
-    <section>${sh("Ваши результаты", "Откройте нужный раздел. В каждой теме — что значит результат, к какому врачу идти и что ещё сдать.")}
+    <section>${sh("Ваши результаты", "Откройте нужный раздел. В каждой теме — что значит результат, к какому врачу идти и что ещё сдать.", DL("btn--primary"))}
       <p class="k grp">Геноскоп · ДНК</p>
       <div class="grid g3">
         ${resTile("#/health", "heart", "Риски и предрасположенности", `${D.topics.length} тем по системам организма. ${hi.length} с риском выше среднего.`)}
@@ -712,7 +715,7 @@ const linkedCards = key => `<div class="grid g3">${linked(key).map(card).join(""
 function testHead(k, lead) {
   const t = TESTS.find(x => x.k === k), on = has(k);
   return `<section class="dark tt${on ? "" : " off"}" style="margin-top:0;--c:${TC[k]}"><div><p class="k">${t.lay}</p><h1>${t.t}</h1><p class="lead-dark">${lead}</p>
-    <p style="margin-top:18px">${on ? `<span class="chip ok">${I("check")}Готов · пример</span>` : t.soon ? `<span class="chip soon">Скоро</span>` : `<span class="chip lock">${I("lock")}Не сдан</span>`}</p></div>
+    <p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">${on && k === "g" ? DL() : ""}${on ? `<span class="chip ok">${I("check")}Готов · пример</span>` : t.soon ? `<span class="chip soon">Скоро</span>` : `<span class="chip lock">${I("lock")}Не сдан</span>`}</p></div>
     <span class="fimg">${figImg(k)}${on ? "" : lockB}</span></section>`;
 }
 const whatYouGet = (items, note) => `<div class="panel"><ul class="bul">${items.map(x => `<li>${IB("check", "sm")}<span>${x}</span></li>`).join("")}</ul>${note ? `<p class="note" style="margin-top:18px">${note}</p>` : ""}</div>`;
