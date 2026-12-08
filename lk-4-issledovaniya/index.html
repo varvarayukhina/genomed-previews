@@ -457,6 +457,9 @@ section{margin-top:56px}
 @media (max-width:900px){.pot,.mb-comp{grid-template-columns:1fr}.mb-comp{justify-items:center}.leg{width:100%}}
 
 .why{display:flex;gap:16px;align-items:flex-start}.why .k{margin-bottom:6px}
+
+.tc h3,.more b,.ex-h h3,.th h1,.tt h1{overflow-wrap:anywhere;hyphens:auto}
+.more .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:700;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -533,10 +536,12 @@ function side(route) {
 
 /* ---------- общие блоки ---------- */
 const nRec = t => t.todo.length + 1;
-const firstSent = x => x.split(/(?<=[.!?])\s/)[0];
+const firstSent = x => x.split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z])/)[0];
+// определение без названия в начале: «Фибрилляция предсердий — самое частое…» → «Самое частое…»
+const defn = t => { let x = firstSent(t.what); const i = x.indexOf(" — "); if (i > 0 && i < 60) x = x.slice(i + 3); x = x.replace(/^[Ээ]то\s+/, ""); return x.charAt(0).toUpperCase() + x.slice(1); };
 const card = (t, noSys) => `<a class="tc" href="#/t/${t.id}">
   ${noSys ? "" : `<span class="sys">${esc(t.sys)}</span>`}<h3>${esc(t.t)}</h3>
-  ${t.l === 2 ? `<span class="tag hi">Риск выше среднего</span>` : ""}<span class="tc-d">${esc(firstSent(t.what))}</span>
+  ${t.l === 2 ? `<span class="tag hi">Риск выше среднего</span>` : ""}<span class="tc-d">${esc(defn(t))}</span>
   <span class="foot"><span>${t.l === 2 ? "" : `${LV[t.l].s} · `}${nRec(t)} ${plural(nRec(t), ["рекомендация", "рекомендации", "рекомендаций"])}</span>${I("arrow")}</span></a>`;
 function byDoctor(list) {
   const m = new Map();
@@ -549,7 +554,7 @@ const lockB = `<span class="lockb">${I("lock")}</span>`;
 /* ---------- главная ---------- */
 const firstRec = t => t.todo[0].replace(/\.$/, "");
 const exCard = t => `<a class="ex" href="#/t/${t.id}"><span class="ex-h"><h3>${esc(t.t)}</h3>${I("arrow")}</span>
-  <span class="tag ${LV[t.l].c}">${LV[t.l].t}</span><span class="ex-d">${esc(t.what)}</span>
+  <span class="tag ${LV[t.l].c}">${LV[t.l].t}</span><span class="ex-d">${esc(defn(t))}</span>
   <span class="ex-rec">${IB("clip", "sm")}<span>${esc(firstRec(t))} <b>+ ещё ${t.todo.length} ${plural(t.todo.length, ["рекомендация", "рекомендации", "рекомендаций"])}</b></span></span></a>`;
 function viewHome() {
   const hi = D.topics.filter(t => t.l === 2);
@@ -831,11 +836,13 @@ function viewMeta() {
 }
 
 function viewGenoskop() {
+  const nd = D.pgx.reduce((n, g) => n + g.d.length, 0);
+  const tile = (href, ic, title, txt, ext) => `<a class="more" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${IB(ic)}<b>${title}</b><span>${txt}</span><span class="go">Открыть${I("arrow")}</span></a>`;
   return testHead("g", "Весь геном по одной пробирке крови: предрасположенности, реакция на лекарства, питание, сон. Геном не меняется, а отчёт дополняется без повторной сдачи.") + `
     <section><div class="grid g3">
-      <a class="tc" href="zaklyuchenie-genoskop.pdf" target="_blank" rel="noopener">${IB("book")}<h3>Заключение, PDF</h3><span class="foot"><span>Полное заключение врача-генетика</span>${I("arrow")}</span></a>
-      <a class="tc" href="#/health">${IB("heart")}<h3>Риски и предрасположенности</h3><span class="foot"><span>${D.topics.length} тем · врач по каждой</span>${I("arrow")}</span></a>
-      <a class="tc" href="#/drugs">${IB("pill")}<h3>Лекарства</h3><span class="foot"><span>${D.pgx.reduce((s, g) => s + g.d.length, 0)} препаратов по ${D.pgx.length} генам</span>${I("arrow")}</span></a></div></section>`;
+      ${tile("zaklyuchenie-genoskop.pdf", "book", "Заключение, PDF", "Полное заключение врача-генетика: риски по разделам, к какому врачу идти, лекарства. Удобно распечатать и взять на приём.", true)}
+      ${tile("#/health", "heart", "Риски и предрасположенности", `${D.topics.length} тем по системам организма: что значит ваш результат и к какому врачу с ним идти.`)}
+      ${tile("#/drugs", "pill", "Лекарства", `${nd} препаратов по ${D.pgx.length} генам: где подходит обычная доза, а где врачу стоит выбрать другую дозу или препарат.`)}</div></section>`;
 }
 
 /* ---------- роутер ---------- */
