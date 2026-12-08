@@ -463,7 +463,7 @@ section{margin-top:56px}
 
 .grp{margin:22px 0 12px}
 
-.btn svg{transform:rotate(90deg)}
+.btn.dl svg{transform:rotate(90deg)}
 </style>
 </head>
 <body>
@@ -527,7 +527,7 @@ const TESTS = [
 ];
 const TC = { g: "var(--c-g)", a: "var(--c-a)", b: "var(--c-b)", m: "var(--c-m)" };
 const BOT = "https://t.me/genomed_b2c_bot";
-const DL = (cls = "btn--glow") => `<a class="btn ${cls}" href="zaklyuchenie-genoskop.pdf" download="Геноскоп — заключение.pdf">${I("arrow")}Скачать заключение</a>`;
+const DL = (cls = "btn--glow") => `<a class="btn dl ${cls}" href="zaklyuchenie-genoskop.pdf" download="Геноскоп — заключение.pdf">${I("arrow")}Скачать заключение</a>`;
 const figImg = (k, h) => `<img src="${D.fig[k]}" alt=""${h ? ` style="height:${h}px"` : ""}>`;
 
 /* ---------- боковое меню ---------- */
