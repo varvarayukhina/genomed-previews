@@ -460,6 +460,8 @@ section{margin-top:56px}
 
 .tc h3,.more b,.ex-h h3,.th h1,.tt h1{overflow-wrap:anywhere;hyphens:auto}
 .more .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-weight:700;color:var(--blue)}
+
+.grp{margin:22px 0 12px}
 </style>
 </head>
 <body>
@@ -552,6 +554,7 @@ const sh = (title, sub, extra = "") => `<div class="sh"><div><h2>${title}</h2>${
 const lockB = `<span class="lockb">${I("lock")}</span>`;
 
 /* ---------- главная ---------- */
+const resTile = (href, ic, title, txt, ext) => `<a class="more" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${IB(ic)}<b>${title}</b><span>${txt}</span><span class="go">Открыть${I("arrow")}</span></a>`;
 const firstRec = t => t.todo[0].replace(/\.$/, "");
 const exCard = t => `<a class="ex" href="#/t/${t.id}"><span class="ex-h"><h3>${esc(t.t)}</h3>${I("arrow")}</span>
   <span class="tag ${LV[t.l].c}">${LV[t.l].t}</span><span class="ex-d">${esc(defn(t))}</span>
@@ -575,20 +578,13 @@ function viewHome() {
         <p>ДНК показывает, что заложено от рождения. Белки, микробиом и метаболиты — что происходит сейчас. Каждое следующее исследование дополняет ответ предыдущего.</p></div>
       <div class="rail" aria-label="Сдано ${own} из 4">${TESTS.map(t => `<i class="${has(t.k) ? "on" : ""}" style="--c:${TC[t.k]}"></i>`).join("")}<span class="mono">сдано ${own} из 4</span></div>
       <div class="figs">${figs}</div></section>
-    <section>${sh("Пример ваших результатов", "Самое важное из отчёта Геноскоп. В каждой теме — что значит результат и что делать.")}
-      <div class="exgrid">${hi.slice(0, 2).map(exCard).join("")}
-        ${drug ? `<a class="ex" href="#/drugs"><span class="ex-h"><h3 style="text-transform:capitalize">${esc(drug.n)}</h3>${I("arrow")}</span><span class="tag hi">Может не подойти</span><span class="ex-d">Ген <span class="mono">${esc(drug.g)}</span>. Покажите этот результат врачу, который назначает лекарство.</span>
-          <span class="ex-rec">${IB("pill", "sm")}<span>${esc(drug.p)}</span></span></a>` : ""}
-        ${hi.slice(2, 3).map(exCard).join("")}${apLock}</div></section>
-    <section class="center">${sh(`Исследуем ${D.topics.length} тем о здоровье`, "")}
-      <div class="chips">${D.topics.map(t => `<a href="#/t/${t.id}">${esc(t.t)}</a>`).join("")}</div>
-      <a class="btn btn--soft" href="#/health">Все риски и предрасположенности${I("arrow")}</a></section>
-    <section>${sh("Что ещё есть в кабинете", "")}
-      <div class="grid g2">
-        <a class="more" href="zaklyuchenie-genoskop.pdf" target="_blank" rel="noopener">${IB("book")}<b>Заключение Геноскоп, PDF</b><span>Полное заключение врача-генетика: риски по разделам, к какому врачу идти, лекарства</span></a>
-        <a class="more" href="#/drugs">${IB("pill")}<b>Лекарства и ваши гены</b><span>${D.pgx.reduce((s, g) => s + g.d.length, 0)} препаратов: где обычная доза, а где нужна осторожность</span></a>
-        <a class="more" href="#/t/${D.topics[0].id}">${IB("clip")}<b>Научные данные</b><span>К каждой теме — источники: клинические рекомендации и исследования</span></a>
-        <a class="more" href="${BOT}" target="_blank" rel="noopener">${IB("chat")}<b>Консультация врача-генетика</b><span>Разбор отчёта целиком, 30–45 минут, оплачивается отдельно</span></a></div></section>`;
+    <section>${sh("Ваши результаты", "Откройте нужный раздел. В каждой теме — что значит результат, к какому врачу идти и что ещё сдать.")}
+      <p class="k grp">Геноскоп · ДНК</p>
+      <div class="grid g3">
+        ${resTile("#/health", "heart", "Риски и предрасположенности", `${D.topics.length} тем по системам организма. ${hi.length} с риском выше среднего.`)}
+        ${resTile("#/drugs", "pill", "Лекарства", `${D.pgx.reduce((n, g) => n + g.d.length, 0)} препаратов: где обычная доза, а где нужна осторожность.`)}
+        ${resTile("zaklyuchenie-genoskop.pdf", "book", "Заключение, PDF", "Полное заключение врача-генетика — распечатать и взять на приём.", true)}</div>
+      ${TESTS.filter(t => t.k !== "g" && has(t.k)).length ? `<p class="k grp">Другие исследования</p><div class="grid g3">${TESTS.filter(t => t.k !== "g" && has(t.k)).map(t => resTile(t.href, t.k === "a" ? "heart" : t.k === "b" ? "layers" : "spark", t.t, t.q + ".")).join("")}</div>` : ""}</section>`;
 }
 
 /* ---------- список тем: оглавление с фото, потом разделы подряд ---------- */
