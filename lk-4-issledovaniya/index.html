@@ -581,7 +581,7 @@ function viewHome() {
         <p>ДНК показывает, что заложено от рождения. Белки, микробиом и метаболиты — что происходит сейчас. Каждое следующее исследование дополняет ответ предыдущего.</p></div>
       <div class="rail" aria-label="Сдано ${own} из 4">${TESTS.map(t => `<i class="${has(t.k) ? "on" : ""}" style="--c:${TC[t.k]}"></i>`).join("")}<span class="mono">сдано ${own} из 4</span></div>
       <div class="figs">${figs}</div></section>
-    <section>${sh("Ваши результаты", "Откройте нужный раздел. В каждой теме — что значит результат, к какому врачу идти и что ещё сдать.", DL("btn--primary"))}
+    <section>${sh("Ваши результаты", "Откройте нужный раздел. В каждой теме — что значит результат, к какому врачу идти и что ещё сдать.", `<span style="display:flex;flex-wrap:wrap;gap:10px">${TESTS.every(x => has(x.k)) ? `<a class="btn dl btn--glow" href="kombo-zaklyuchenie.pdf" download="Комплексное заключение — 4 исследования.pdf">${I("arrow")}Скачать комплексное заключение</a>` : ""}${DL("btn--primary")}</span>`)}
       <p class="k grp">Геноскоп · ДНК</p>
       <div class="grid g3">
         ${resTile("#/health", "heart", "Риски и предрасположенности", `${D.topics.length} тем по системам организма. ${hi.length} с риском выше среднего.`)}
